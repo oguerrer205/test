@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sauron Daughter Board</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1a1a1a;
+            color: #ffffff;
+            overflow: hidden;
+        }
+        
+        .presentation {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .slide {
+            width: 960px;
+            height: 720px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 8px;
+            padding: 60px;
+            display: none;
+            flex-direction: column;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .slide.active {
+            display: flex;
+        }
+        
+        .slide h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: #ffffff;
+        }
+        
+        .slide h2 {
+            font-size: 36px;
+            margin-bottom: 30px;
+            color: #ffffff;
+        }
+        
+        .slide-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .controls {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 100;
+        }
+        
+        button {
+            background: rgba(255,255,255,0.2);
+            border: 2px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        button:hover {
+            background: rgba(255,255,255,0.3);
+            border-color: rgba(255,255,255,0.5);
+        }
+        
+        button:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+        
+        .slide-number {
+            position: absolute;
+            bottom: 30px;
+            right: 60px;
+            font-size: 18px;
+            color: rgba(255,255,255,0.7);
+        }
+        
+        .title-slide {
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .title-slide h1 {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+        
+        .title-slide .subtitle {
+            font-size: 24px;
+            color: rgba(255,255,255,0.9);
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation">
+        <!-- Slide 1: Title -->
+        <div class="slide active title-slide">
+            <div class="slide-content">
+                <h1>Sauron Daughter Board</h1>
+                <p class="subtitle">Technical Overview</p>
+            </div>
+            <div class="slide-number">1 / 9</div>
+        </div>
+        
+        <!-- Slide 2: Repositories -->
+        <div class="slide">
+            <h2>Relevant Repositories</h2>
+            <div class="slide-content">
+                <ul style="font-size: 24px; line-height: 2; list-style-position: inside;">
+                    <li><strong>sauron-hamilton-project</strong>
+                        <div style="margin-left: 40px; font-size: 20px; color: rgba(255,255,255,0.85);">West workspace / manifest</div>
+                    </li>
+                    <li><strong>sauron-hamilton-cube-fw</strong>
+                        <div style="margin-left: 40px; font-size: 20px; color: rgba(255,255,255,0.85);">Main FW (including generated STM32Cube HAL)</div>
+                    </li>
+                    <li><strong>sauron-cbor</strong>
+                        <div style="margin-left: 40px; font-size: 20px; color: rgba(255,255,255,0.85);">CDDL definitions and encode/decode code generation via zcbor</div>
+                    </li>
+                </ul>
+            </div>
+            <div class="slide-number">2 / 9</div>
+        </div>
+        
+        <!-- Slide 3: Build System -->
+        <div class="slide">
+            <h2>Build System</h2>
+            <div class="slide-content">
+                <div style="font-size: 22px; line-height: 1.8;">
+                    <div style="margin-bottom: 25px;">
+                        <strong style="font-size: 26px; color: #fff;">West Integration</strong>
+                        <div style="margin-left: 20px; margin-top: 10px; color: rgba(255,255,255,0.9);">
+                            • Multi-repo version control via West manifest<br>
+                            • CMake wrapper functions (e.g., west build cube, west flash cube)<br>
+                            • Provides abstraction layer around custom CMake system
+                        </div>
+                    </div>
+                    <div style="margin-top: 30px;">
+                        <strong style="font-size: 26px; color: #fff;">Kconfig</strong>
+                        <div style="margin-left: 20px; margin-top: 10px; color: rgba(255,255,255,0.9);">
+                            • Centralized configuration for defining common constants<br>
+                            • Build variant selection (debug / production builds)<br>
+                            • Support for multiple board configurations
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">3 / 9</div>
+        </div>
+        
+        <!-- Slide 4: Hardware Abstraction -->
+        <div class="slide">
+            <h2>Hardware Abstraction</h2>
+            <div class="slide-content">
+                <div style="font-size: 19px; line-height: 1.6;">
+                    <div style="margin-bottom: 18px;">
+                        <strong style="font-size: 23px; color: #fff;">Application Directory Structure</strong>
+                        <div style="margin-left: 20px; margin-top: 8px; color: rgba(255,255,255,0.9);">
+                            • <strong>apps/common</strong>: Shared hardware abstraction and common functionality<br>
+                            • <strong>apps/primary</strong>: Business logic (motor control, LED animations, communications, etc.)
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 18px;">
+                        <strong style="font-size: 23px; color: #fff;">Board File Configuration (apps/common)</strong>
+                        <div style="margin-left: 20px; margin-top: 8px; color: rgba(255,255,255,0.9);">
+                            • Named configurations (ff1, ff2, etc.) define hardware-specific pin mappings<br>
+                            • Examples: debug UART GPIO mapping, SPI chip select pins, I2C bus configuration<br>
+                            • Enables single codebase to support multiple hardware revisions
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 18px;">
+                        <strong style="font-size: 23px; color: #fff;">Device Driver Layer (apps/common)</strong>
+                        <div style="margin-left: 20px; margin-top: 8px; color: rgba(255,255,255,0.9);">
+                            • Device abstractions: SPI driver, I2C driver, GPIO driver<br>
+                            • Each driver consumes board file configuration and calls STM32 HAL functions<br>
+                            • Higher-level abstractions include FSM scaffolding for state machine implementation
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">4 / 9</div>
+        </div>
+        
+        <!-- Slide 5: Software Architecture - FSM & Message Flow -->
+        <div class="slide">
+            <h2>Software Architecture - FSM & Message Flow</h2>
+            <div class="slide-content">
+                <div style="font-size: 19px; line-height: 1.6;">
+                    <div style="margin-bottom: 18px;">
+                        <strong style="font-size: 23px; color: #fff;">Task Architecture</strong>
+                        <div style="margin-left: 20px; margin-top: 8px; color: rgba(255,255,255,0.9);">
+                            • Finite State Machine (FSM) based application structure<br>
+                            • Two RX tasks, two TX tasks, one FSM task
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 18px;">
+                        <strong style="font-size: 23px; color: #fff;">RX Message Flow</strong>
+                        <div style="margin-left: 20px; margin-top: 8px; color: rgba(255,255,255,0.9);">
+                            • <strong>b2b_comms_rx_task</strong>: Decodes incoming CBOR messages<br>
+                            • <strong>mailroom_incoming_task</strong>: Handles sync vs async message sorting and translates to FSM events<br>
+                            • <strong>FSM task</strong>: Processes events and executes actions (LED control, motor angle adjustment, etc.)
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 18px;">
+                        <strong style="font-size: 23px; color: #fff;">TX Message Flow</strong>
+                        <div style="margin-left: 20px; margin-top: 8px; color: rgba(255,255,255,0.9);">
+                            • Reverse data flow through TX tasks for outbound communications<br>
+                            • FSM state changes trigger outbound CBOR message generation
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">5 / 9</div>
+        </div>
+        
+        <!-- Slide 6: Debug CLI -->
+        <div class="slide">
+            <h2>Debug CLI</h2>
+            <div class="slide-content">
+                <div style="font-size: 22px; line-height: 1.7;">
+                    <div style="margin-bottom: 25px;">
+                        <strong style="font-size: 26px; color: #fff;">Command Line Interface</strong>
+                        <div style="margin-left: 20px; margin-top: 10px; color: rgba(255,255,255,0.9);">
+                            Interactive debug interface for system testing and validation
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 25px;">
+                        <strong style="font-size: 26px; color: #fff;">Key Capabilities</strong>
+                        <div style="margin-left: 20px; margin-top: 10px; color: rgba(255,255,255,0.9);">
+                            • Direct GPIO manipulation for hardware verification<br>
+                            • CBOR message spoofing to simulate mainboard communications<br>
+                            • Standalone testing without mainboard dependency<br>
+                            • Real-time system state inspection and control
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">6 / 9</div>
+        </div>
+        
+        <!-- Slide 7: External Interfacing -->
+        <div class="slide">
+            <h2>Mainboard Communication</h2>
+            <div class="slide-content">
+                <div style="font-size: 22px; line-height: 1.8;">
+                    <div style="margin-bottom: 30px;">
+                        <strong style="font-size: 26px; color: #fff;">Communication Protocol</strong>
+                        <div style="margin-left: 20px; margin-top: 10px; color: rgba(255,255,255,0.9);">
+                            • CBOR (Concise Binary Object Representation) over UART<br>
+                            • Efficient binary serialization for embedded systems<br>
+                            • Bidirectional communication between mainboard and daughter board
+                        </div>
+                    </div>
+                    <div style="margin-top: 30px;">
+                        <strong style="font-size: 26px; color: #fff;">API Definition</strong>
+                        <div style="margin-left: 20px; margin-top: 10px; color: rgba(255,255,255,0.9);">
+                            • Communication API formally defined via CDDL (Concise Data Definition Language)<br>
+                            • CDDL definitions maintained in <strong>sauron-cbor</strong> repository<br>
+                            • Ensures type-safe, validated message structure between boards
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">7 / 9</div>
+        </div>
+        
+        <!-- Slide 8: Changes in Progress -->
+        <div class="slide">
+            <h2>Changes in Progress</h2>
+            <div class="slide-content">
+                <div style="font-size: 22px; line-height: 1.8;">
+                    <div style="margin-bottom: 30px;">
+                        <strong style="font-size: 26px; color: #fff;">Application Restructuring</strong>
+                        <div style="margin-left: 20px; margin-top: 10px; color: rgba(255,255,255,0.9);">
+                            Adding new application structure to accommodate significant functionality changes between hardware revisions
+                        </div>
+                    </div>
+                    <div style="margin-top: 30px;">
+                        <strong style="font-size: 26px; color: #fff;">New Directory Structure</strong>
+                        <div style="margin-left: 20px; margin-top: 10px; color: rgba(255,255,255,0.9);">
+                            • <strong>apps/common</strong>: Shared hardware abstraction and utilities<br>
+                            • <strong>apps/ff1</strong>: Motor control application (original functionality)<br>
+                            • <strong>apps/ff2</strong>: LED driver application (new functionality)<br>
+                            • Application selection managed via Kconfig at build time<br>
+                            • New CDDL file required to support ff2 communication API
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide-number">8 / 9</div>
+        </div>
+        
+        <!-- Slide 9: Questions -->
+        <div class="slide">
+            <h2>Questions & Discussion</h2>
+            <div class="slide-content">
+            </div>
+            <div class="slide-number">9 / 9</div>
+        </div>
+    </div>
+    
+    <div class="controls">
+        <button id="prev">Previous</button>
+        <button id="next">Next</button>
+    </div>
+    
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const prevBtn = document.getElementById('prev');
+        const nextBtn = document.getElementById('next');
+        
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + slides.length) % slides.length;
+            slides[currentSlide].classList.add('active');
+            
+            prevBtn.disabled = currentSlide === 0;
+            nextBtn.disabled = currentSlide === slides.length - 1;
+        }
+        
+        prevBtn.addEventListener('click', () => showSlide(currentSlide - 1));
+        nextBtn.addEventListener('click', () => showSlide(currentSlide + 1));
+        
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') showSlide(currentSlide - 1);
+            if (e.key === 'ArrowRight') showSlide(currentSlide + 1);
+        });
+        
+        prevBtn.disabled = true;
+    </script>
+</body>
+</html>
